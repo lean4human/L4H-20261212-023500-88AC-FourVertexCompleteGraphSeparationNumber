@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Equal list size and demand are included. Zero demand reaches the last clause, including when the list size is zero.",
+      "clause": "size-and-demand",
+      "conclusion": "Every admissible pair of sizes is subject to the exact value specified by its interval.",
+      "definitions": "List size and demand count elements of finite color sets and take nonnegative integer values.",
+      "dependencies": "Natural number cardinalities give the domain for the input lists and chosen sets.",
+      "hypotheses": "The demand must be at most the common list size, as stated in the frozen assumptions.",
+      "nonvacuity": "Four finite lists of any nonnegative size exist over the integer palette.",
+      "quantifiers": "The outer quantifiers range over every choice of the common list size and per-vertex demand.",
+      "scope_and_credit": "The parameter domain follows the cardinality interpretation in Section One of the authors’ preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Size zero gives four empty lists and retains all four distinct vertices.",
+      "clause": "four-vertex-lists",
+      "conclusion": "The separation and coloring requirements apply to every assignment with those exact cardinalities.",
+      "definitions": "Four finite indices enumerate the vertices. Each list is a finite set of integer colors.",
+      "dependencies": "The finite set type retains the integer color palette and exact cardinalities used in Section One.",
+      "hypotheses": "The list at every vertex has exactly the common list size, and colors within a list are counted once.",
+      "nonvacuity": "The unbounded integer palette permits four pairwise disjoint lists of any nonnegative size.",
+      "quantifiers": "Choosability quantifies over every assignment of one list to each of the four vertices.",
+      "scope_and_credit": "Godin, Grisot and Togni define list assignments in Section One and fix four vertices in Conjecture Twenty-five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero threshold requires disjoint lists. A threshold equal to the list size permits all possible overlaps.",
+      "clause": "pairwise-separation",
+      "conclusion": "Meeting the intersection bound throughout the assignment triggers the coloring guarantee.",
+      "definitions": "Separation bounds the cardinality of the intersection of the two input lists.",
+      "dependencies": "Finite set intersection and cardinality implement the overlap condition defined in Section One.",
+      "hypotheses": "The assignment has lists of the specified size, and the extremality predicate only considers admissible thresholds.",
+      "nonvacuity": "Four pairwise disjoint lists satisfy zero and every larger admissible threshold.",
+      "quantifiers": "The same bound applies to every pair of distinct vertices of the complete graph.",
+      "scope_and_credit": "The target uses the intersection bound given by Godin, Grisot and Togni for complete graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero demand allows every choice to be empty. At full demand the colors chosen are the entire lists.",
+      "clause": "list-coloring",
+      "conclusion": "Every vertex receives exactly the prescribed number of colors from its own list, with no color shared across an edge.",
+      "definitions": "A coloring assigns each vertex a finite subset of its list with the required cardinality. Distinct vertices receive disjoint subsets.",
+      "dependencies": "Finite set inclusion, exact cardinality and disjointness express the three conditions in the coloring definition.",
+      "hypotheses": "The existence requirement applies after the list size and the separation bound have both been checked.",
+      "nonvacuity": "Pairwise disjoint lists admit the required choices because each list is large enough.",
+      "quantifiers": "For each eligible assignment the conclusion requires one simultaneous choice of sets for all four vertices.",
+      "scope_and_credit": "The authors’ Section One definition asks for the existence of a coloring with disjointness along every edge.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the list-size ceiling, maximality follows from the cap. The coloring guarantee at that ceiling is still required.",
+      "clause": "maximum-threshold",
+      "conclusion": "The candidate must be feasible and maximal. A larger admissible threshold cannot guarantee a coloring for every qualifying assignment.",
+      "definitions": "The separation number is the maximum admissible overlap threshold for which choosability holds.",
+      "dependencies": "Maximality uses the local choosability predicate and the parameter range in Section One.",
+      "hypotheses": "Both the candidate and competing thresholds are natural numbers at most the list size.",
+      "nonvacuity": "Threshold zero is always feasible because disjoint lists contain enough colors for all four vertices.",
+      "quantifiers": "The candidate guarantees coloring for every eligible assignment. Every admissible threshold with that same guarantee must be at most the candidate.",
+      "scope_and_credit": "The maximum is the quantity defined by the authors. Each formula branch requires both attainment and an upper bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal list size and demand yield zero. A list size twice the demand belongs to the next branch.",
+      "clause": "first-interval",
+      "conclusion": "The floor value must guarantee coloring and bound every admissible threshold that does so.",
+      "definitions": "Natural number division by three gives the floor of twice the difference between list size and demand divided by three.",
+      "dependencies": "The outer bound makes natural number subtraction exact, giving the printed floor.",
+      "hypotheses": "The outer demand bound makes the difference nonnegative. The upper endpoint of this interval is strict.",
+      "nonvacuity": "List size one and demand one satisfy the first branch hypotheses.",
+      "quantifiers": "The first value applies to every admissible pair whose list size is less than twice the demand.",
+      "scope_and_credit": "Proposition Twenty-two supplies the first branch on the strict interval. Its printed inclusive endpoint is outside this clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Twice the demand is included here. At three times the demand the third formula applies.",
+      "clause": "middle-interval",
+      "conclusion": "The ceiling value must be both feasible and maximal over the entire interval the authors identify for verification.",
+      "definitions": "For an integer numerator, taking the ceiling after dividing by three equals taking the floor after adding two to the numerator and dividing by three.",
+      "dependencies": "The integer ceiling identity and exact natural number subtraction connect the printed numerator to the Lean expression.",
+      "hypotheses": "List size at least twice the demand makes the shifted Lean numerator nonnegative. The upper bound is strict.",
+      "nonvacuity": "List size two and demand one satisfy the second branch hypotheses and the conjecture prescribes threshold one.",
+      "quantifiers": "The second value applies to every pair from twice the demand up to and excluding three times the demand.",
+      "scope_and_credit": "The authors leave this interval to verify. Printed Proposition Twenty-two gives a conflicting value at list size two and demand one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At three times the demand the threshold is twice the demand. At the upper boundary the linear formula agrees with the next branch.",
+      "clause": "third-interval",
+      "conclusion": "The linear expression gives a feasible overlap threshold and an upper bound on all feasible thresholds.",
+      "definitions": "The candidate is twice the list size minus four times the demand.",
+      "dependencies": "The arithmetic and interval specialize the formula in Proposition Twenty-three to four vertices on this range.",
+      "hypotheses": "The lower endpoint makes the natural number difference exact. The strict upper endpoint separates this branch from the last one.",
+      "nonvacuity": "List size three and demand one satisfy the third branch hypotheses.",
+      "quantifiers": "The third value applies to all pairs from three times the demand up to and excluding four times the demand.",
+      "scope_and_credit": "Proposition Twenty-three on printed page Fourteen is the supporting result for this branch in the authors’ preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At equality the fourth vertex still has enough colors after the first three choices. Zero demand permits empty choices.",
+      "clause": "last-interval",
+      "conclusion": "The guarantee holds for arbitrary overlaps. The common list size bounds all admissible thresholds.",
+      "definitions": "The threshold equals the common list cardinality, which caps the admissible overlap.",
+      "dependencies": "Successive selection uses the list size and the bound on the number of previously selected colors.",
+      "hypotheses": "The common list size is at least four times the number of colors required at each vertex.",
+      "nonvacuity": "Four times any nonnegative demand is an admissible size and suffices for successive choices.",
+      "quantifiers": "The final value applies to every list size that is at least four times the demand.",
+      "scope_and_credit": "The authors’ final row is the range where successive choices guarantee a coloring for every list assignment.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8011d9904ab4a9734288a7d5444c36d0fe736c77760c0ae569f57adf5314c8fc",
+  "repository": "lean4human/L4H-20261212-023500-88AC-FourVertexCompleteGraphSeparationNumber",
+  "reviewer_operation": "site-review-u-GEwIy1LQHCS2fQ_joQmrGDAxRnaETc8kAbTVumwNo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement contains the full four-branch formula in Conjecture Twenty-five with the left endpoint of the interval identified by the authors as unresolved. The frozen assumptions and Lean retain the parameter domain, exact list sizes, integer palette, pairwise overlap condition, simultaneous coloring and maximal threshold from Section One. The Lean branch bounds and integer rounding correspond to the printed formula. The inclusive endpoint in printed Proposition Twenty-two is accounted for as a discrepancy in the supporting result.",
+  "source_digest": "52a0291c65d48a3c5600012b52a9f0f61bbfcba3169007c03d8333b66f931751",
+  "target_id": "proposition"
+}

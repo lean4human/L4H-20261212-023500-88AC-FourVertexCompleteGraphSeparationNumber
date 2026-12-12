@@ -24,6 +24,30 @@
           "value": "该公式精确给出四顶点完全图上任意两个列表可容许的最大重叠界，使每个顶点都能选出指定数目的颜色且各顶点所选颜色互不相交。在作者指出的待证区间内，该公式给出了他们对一般完全图的猜想尚未指定的舍入修正。"
         }
       },
+      "review": {
+        "boundary_cases": "Twice the demand belongs to the second branch, three times belongs to the third, and four times belongs to the last. Zero demand reaches the last branch and permits empty choices. The inclusive endpoint in printed Proposition Twenty-two differs from Conjecture Twenty-five at list size two and demand one.",
+        "correspondence": {
+          "conclusion": "Each of the four branches asserts an exact separation value. The candidate is feasible and bounds every other feasible threshold in the admissible range.",
+          "correspondence": "The branch endpoints agree with the printed formula. Floor division encodes the first branch. Adding two to the integer numerator before floor division encodes the ceiling in the second branch.",
+          "definitions": "Section One defines an assignment, the intersection bound, list coloring and the largest feasible threshold. The target uses four indices and finite sets of integer colors.",
+          "hypotheses": "The demand is a nonnegative cardinality at most the list size. Every list has the specified size, and the overlap bound applies to every pair of distinct vertices.",
+          "reviewer": "site-review-u-GEwIy1LQHCS2fQ_joQmrGDAxRnaETc8kAbTVumwNo",
+          "scope": "The target fixes the whole four-vertex conjecture, including the interval explicitly left to verify. On that interval the conjecture sharpens the two candidates in the general conjecture.",
+          "source_statement": "Section Four, Conjecture Twenty-five and its introductory sentence on printed page Fifteen of the fixed September 2022 preprint."
+        },
+        "dependencies": "The target uses the list coloring and maximality definitions. The integer rounding identity relates the second branch to the printed ceiling. The supporting propositions retain their respective ranges.",
+        "domains": "List size, demand and overlap thresholds are natural numbers. Finite sets of integers represent vertex lists and selected colors.",
+        "evidence": {
+          "audit_sha256": "fc0ce8e5324e5f3d4c255ddea96108b06f593f65fc2f3c0e6bc6efd703e325f7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8011d9904ab4a9734288a7d5444c36d0fe736c77760c0ae569f57adf5314c8fc"
+        },
+        "nonvacuity": "Each interval has parameter pairs with positive demand. Integer colors allow four disjoint lists of any specified size, so threshold zero is feasible.",
+        "preparer": "site-publication-9afac630b039902dff88c7328899a826c4a8930d",
+        "reviewer": "site-review-u-GEwIy1LQHCS2fQ_joQmrGDAxRnaETc8kAbTVumwNo",
+        "source_sha256": "52a0291c65d48a3c5600012b52a9f0f61bbfcba3169007c03d8333b66f931751",
+        "target_digest": "faf2f9471715f2600ba2b8ceffa32919f6c965c566d575d03ab944243099e69c"
+      },
       "source": {
         "authors": [
           "Jean-Christophe Godin",
@@ -36,7 +60,7 @@
         "revision": "9afac630b039902dff88c7328899a826c4a8930d",
         "sha256": "52a0291c65d48a3c5600012b52a9f0f61bbfcba3169007c03d8333b66f931751"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "faf2f9471715f2600ba2b8ceffa32919f6c965c566d575d03ab944243099e69c"
     }
   }
