@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-023500-88AC-FourVertexCompleteGraphSeparationNumber",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove or refute the following formula for the separation number of the complete graph $K_4$ for every pair of list sizes and demands specified below.\n\n$$\n\\operatorname{sep}(K_4,a,b)=\n\\begin{cases}\n\\left\\lfloor \\dfrac{2(a-b)}{3}\\right\\rfloor, & b\\le a<2b,\\\\[4pt]\n\\left\\lceil \\dfrac{4a-6b-1}{3}\\right\\rceil, & 2b\\le a<3b,\\\\[4pt]\n2a-4b, & 3b\\le a<4b,\\\\[2pt]\na, & a\\ge 4b.\n\\end{cases}\n$$\n\nThe authors identify $2b\\le a<3b$ as the range that remains to be verified. To prove an exact value, show that every list assignment with pairwise intersections bounded by the stated value admits the required coloring, and that no larger bound up to $a$ has this property.",
+          "title": "The separation number conjecture for the complete graph on four vertices",
+          "value": "The formula determines exactly how much two lists on a four-vertex complete graph may overlap while guaranteeing a choice of the prescribed number of disjoint colors at every vertex. In the interval identified by the authors it specifies the rounding correction left undetermined by their conjecture for general complete graphs."
+        },
+        "zh": {
+          "statement": "证明或否证以下公式对满足下述条件的所有列表大小和选色数成立。公式给出完全图 $K_4$ 的分离数。\n\n$$\n\\operatorname{sep}(K_4,a,b)=\n\\begin{cases}\n\\left\\lfloor \\dfrac{2(a-b)}{3}\\right\\rfloor, & b\\le a<2b,\\\\[4pt]\n\\left\\lceil \\dfrac{4a-6b-1}{3}\\right\\rceil, & 2b\\le a<3b,\\\\[4pt]\n2a-4b, & 3b\\le a<4b,\\\\[2pt]\na, & a\\ge 4b.\n\\end{cases}\n$$\n\n作者指出其中 $2b\\le a<3b$ 的一段仍待验证。证明某段的精确值，需要说明任意两个顶点的列表交集大小均不超过该值时，每个列表赋值都具有所需的着色，还需说明在不超过 $a$ 的范围内，更大的界均不具有这一性质。",
+          "title": "四顶点完全图的分离数猜想",
+          "value": "该公式精确给出四顶点完全图上任意两个列表可容许的最大重叠界，使每个顶点都能选出指定数目的颜色且各顶点所选颜色互不相交。在作者指出的待证区间内，该公式给出了他们对一般完全图的猜想尚未指定的舍入修正。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jean-Christophe Godin",
+          "Rémi Grisot",
+          "Olivier Togni"
+        ],
+        "locator": "Section Four, Conjecture Twenty-five and the paragraph immediately preceding it, printed page Fifteen.",
+        "path": "README.md",
+        "prior_credit": "Godin, Grisot and Togni proposed the four-part formula and identified the interval from twice the demand up to and excluding three times the demand as the remaining case. Their Proposition Twenty-two gives the first branch for list sizes strictly below twice the demand, and Proposition Twenty-three gives the third branch. At the lower endpoint of the remaining interval the printed Proposition Twenty-two differs from the conjecture for two-element lists and one color per vertex. The final branch follows by choosing colors at successive vertices.",
+        "revision": "9afac630b039902dff88c7328899a826c4a8930d",
+        "sha256": "52a0291c65d48a3c5600012b52a9f0f61bbfcba3169007c03d8333b66f931751"
+      },
+      "state": "preparing",
+      "target_digest": "faf2f9471715f2600ba2b8ceffa32919f6c965c566d575d03ab944243099e69c"
+    }
+  }
 }
